@@ -48,6 +48,7 @@ def shell(path, title, description, main, og_description=None, extra_head="", in
 {extra_head}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"><canvas data-grid></canvas></div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="site-name" href="/">Chris Edington</a>

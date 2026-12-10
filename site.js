@@ -62,6 +62,78 @@
     });
   });
 
+  // Interactive grid: the cell under the cursor lights lime and fades out,
+  // leaving a short trail. Mouse only; draws only while something is fading.
+  (function () {
+    var canvas = document.querySelector('[data-grid]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canvas || reduce) return;
+    var ctx = canvas.getContext('2d');
+    var CELL = 64;
+    var FADE = 1100; // ms
+    var cells = {}; // "col,row" -> time lit
+    var running = false;
+    var dpr = 1;
+    var w = 0;
+    var h = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+
+    // The CSS grid is centred, so a tile edge sits half a cell off centre.
+    function originX() {
+      var x = w / 2 - CELL / 2;
+      return x - Math.ceil(x / CELL) * CELL;
+    }
+
+    function draw(now) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var ox = originX();
+      var alive = false;
+      for (var key in cells) {
+        var t = (now - cells[key]) / FADE;
+        if (t >= 1) {
+          delete cells[key];
+          continue;
+        }
+        alive = true;
+        var parts = key.split(',');
+        var ease = (1 - t) * (1 - t);
+        ctx.fillStyle = 'rgba(206, 255, 0, ' + (0.7 * ease).toFixed(3) + ')';
+        ctx.fillRect(ox + parts[0] * CELL + 1, parts[1] * CELL + 1, CELL - 1, CELL - 1);
+      }
+      if (alive) {
+        requestAnimationFrame(draw);
+      } else {
+        running = false;
+      }
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var rect = canvas.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      if (y < 0 || y > h) return;
+      var col = Math.floor((x - originX()) / CELL);
+      var row = Math.floor(y / CELL);
+      cells[col + ',' + row] = performance.now();
+      if (!running) {
+        running = true;
+        requestAnimationFrame(draw);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', resize);
+    resize();
+  })();
+
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
