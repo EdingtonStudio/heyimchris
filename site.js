@@ -41,8 +41,9 @@
       var on = c === card;
       c.classList.toggle('is-active', on);
       c.querySelector('.card-toggle').setAttribute('aria-expanded', on ? 'true' : 'false');
-      var cta = c.querySelector('.card-cta');
-      if (cta) cta.tabIndex = on ? 0 : -1;
+      c.querySelectorAll('.card-cta').forEach(function (link) {
+        link.tabIndex = on ? 0 : -1;
+      });
     });
   }
 
