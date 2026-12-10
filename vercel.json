@@ -51,18 +51,48 @@
       "permanent": true
     },
     {
+      "source": "/about.html",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
       "source": "/about-me",
-      "destination": "/about.html",
+      "destination": "/#about",
       "permanent": true
     },
     {
       "source": "/bio",
-      "destination": "/about.html",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
       "permanent": true
     },
     {
       "source": "/contact-me",
-      "destination": "/contact.html",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/government.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/government",
+      "destination": "/",
       "permanent": true
     }
   ]
