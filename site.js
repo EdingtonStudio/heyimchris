@@ -134,6 +134,22 @@
     resize();
   })();
 
+  // Wordmark loop: four frames, each naming which letters turn serif.
+  (function () {
+    var mark = document.querySelector('[data-wordmark]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!mark || reduce) return;
+    var letters = mark.children; // C h r i s _ E d i n g t o n
+    var FRAMES = ['00000000000000', '00100010001001', '11111011111111', '11110000111000'];
+    var n = 0;
+    setInterval(function () {
+      n = (n + 1) % FRAMES.length;
+      for (var i = 0; i < letters.length; i++) {
+        letters[i].classList.toggle('s', FRAMES[n].charAt(i) === '1');
+      }
+    }, 310);
+  })();
+
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });

@@ -10,6 +10,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'
 
 
+# Header wordmark: live text, so it stays sharp at any size. site.js flips
+# letters between the sans and the italic serif on a short loop.
+WORDMARK = (
+    '<a class="site-name" href="/" aria-label="Chris Edington, home"><span data-wordmark aria-hidden="true">'
+    + "".join("<span>&nbsp;</span>" if c == " " else f"<span>{c}</span>" for c in "Chris Edington")
+    + "</span></a>"
+)
+
+
 def shell(path, title, description, main, og_description=None, extra_head="", index=True):
     og_description = og_description or description
     robots = "" if index else '  <meta name="robots" content="noindex" />\n'
@@ -43,6 +52,7 @@ def shell(path, title, description, main, og_description=None, extra_head="", in
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/site.css" />
   <script defer src="/_vercel/insights/script.js"></script>
 {extra_head}</head>
@@ -51,7 +61,7 @@ def shell(path, title, description, main, og_description=None, extra_head="", in
   <div class="grid-bg" aria-hidden="true"><canvas data-grid></canvas></div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="/" aria-label="Chris Edington, home"><picture><source srcset="/assets/ce-wordmark-static-black.png" media="(prefers-reduced-motion: reduce)" /><img src="/assets/ce-wordmark-loop-black.webp" alt="Chris Edington" width="222" height="43" /></picture></a>
+      {WORDMARK}
       <nav class="site-nav" aria-label="Primary">
         <a href="/#builds">Builds</a>
         <a href="/#about">About</a>
